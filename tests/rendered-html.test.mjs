@@ -23,46 +23,67 @@ async function render() {
   );
 }
 
-test("server-renders the Twinsight research interface", async () => {
+test("server-renders the dual-market research page", async () => {
   const response = await render();
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
-  assert.match(html, /<title>Twinsight — Two worlds of insight<\/title>/i);
-  assert.match(html, /One query\./);
-  assert.match(html, /Two worlds of insight\./);
-  assert.match(html, /DUAL-MARKET INTELLIGENCE/);
-  assert.match(html, /INTERACTIVE PROTOTYPE/);
-  assert.match(html, /DEMO DATA · SEARCH \+ PLAYWRIGHT PROTOTYPE/);
-  assert.match(html, /PLAYWRIGHT FALLBACK/);
-  assert.doesNotMatch(html, /Your site is taking shape|react-loading-skeleton/);
+  assert.match(html, /Twinsight — AI 陪伴双市场多渠道研究/);
+  assert.match(html, /一个关键词/);
+  assert.match(html, /170/);
+  assert.match(html, /22/);
+  assert.match(html, /中国语境/);
+  assert.match(html, /英文世界/);
+  assert.doesNotMatch(html, /codex-preview/);
 });
 
-test("ships the dual-agent graph and auditable execution trace", async () => {
-  const page = await readFile(new URL("../app/page.tsx", import.meta.url), "utf8");
+test("ships both normalized source datasets", async () => {
+  const [globalReport, domesticReport] = await Promise.all([
+    readFile(new URL("../app/evidence.json", import.meta.url), "utf8").then(
+      JSON.parse,
+    ),
+    readFile(
+      new URL("../app/domestic-evidence.json", import.meta.url),
+      "utf8",
+    ).then(JSON.parse),
+  ]);
 
-  assert.match(page, /Canvas/);
-  assert.match(page, /AgentNode/);
-  assert.match(page, /ChainOfThought/);
-  assert.match(page, /CHINA SCOUT/);
-  assert.match(page, /GLOBAL SCOUT/);
-  assert.match(page, /BROWSER SCOUT · PLAYWRIGHT/);
-  assert.match(page, /Playwright 交互式补采/);
-  assert.match(page, /不暴露模型内部推理/);
-  assert.doesNotMatch(page, /SkeletonPreview/);
+  const globalCount = globalReport.sources.reduce(
+    (sum, source) => sum + source.items.length,
+    0,
+  );
+  const domesticCount = Object.values(domesticReport.items_by_source).reduce(
+    (sum, items) => sum + items.length,
+    0,
+  );
+  const attemptedChannels =
+    globalReport.sources.length +
+    Object.keys(domesticReport.source_status).length;
+  const activeChannels =
+    globalReport.sources.filter((source) => source.items.length).length +
+    Object.values(domesticReport.items_by_source).filter(
+      (items) => items.length,
+    ).length;
+
+  assert.equal(globalCount, 135);
+  assert.equal(domesticCount, 35);
+  assert.equal(globalCount + domesticCount, 170);
+  assert.equal(attemptedChannels, 22);
+  assert.equal(activeChannels, 15);
 });
 
-test("includes a runnable Playwright browser-scout collector", async () => {
-  const runner = await readFile(
-    new URL("../scripts/browser-scout.mjs", import.meta.url),
+test("standalone HTML contains every channel and evidence card", async () => {
+  const html = await readFile(
+    new URL(
+      "../../results/AI陪伴产品-双市场多渠道研究.html",
+      import.meta.url,
+    ),
     "utf8",
   );
 
-  assert.match(runner, /from "playwright-core"/);
-  assert.match(runner, /chromium\.connectOverCDP/);
-  assert.match(runner, /xiaohongshu/);
-  assert.match(runner, /微信公众号/);
-  assert.match(runner, /X Latest/);
-  assert.match(runner, /no challenge bypass/);
+  assert.equal((html.match(/class="channel"/g) || []).length, 22);
+  assert.equal((html.match(/class="card"/g) || []).length, 170);
+  assert.match(html, /data-filter-market="cn"/);
+  assert.match(html, /data-filter-market="global"/);
 });

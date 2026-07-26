@@ -1,0 +1,556 @@
+{
+  "query": "AI陪伴",
+  "collected_at": "2026-07-26T00:00:00+08:00",
+  "method": "复用用户日常 Chrome 登录态，对各平台公开搜索结果页进行直接检索；未读取或导出 Cookie、LocalStorage、密码等登录凭据。",
+  "scope_note": "这是平台搜索结果页的高信号样本，不代表全量数据。排序可能受到平台算法、登录态和地区影响；未补全页面没有展示的年份或指标含义。",
+  "source_status": {
+    "bilibili": {
+      "state": "success",
+      "selected_items": 7,
+      "detail": "搜索页可访问，能取得标题、作者、页面显示日期及播放/弹幕等卡片指标。"
+    },
+    "xiaohongshu": {
+      "state": "success",
+      "selected_items": 10,
+      "detail": "搜索页可访问；结果链接中的临时 xsec_token 未保存，改用笔记 ID 生成不含会话参数的链接。"
+    },
+    "douyin": {
+      "state": "success",
+      "selected_items": 6,
+      "detail": "搜索页可访问；部分懒加载卡片为空，已剔除空卡片。"
+    },
+    "zhihu": {
+      "state": "success",
+      "selected_items": 8,
+      "detail": "搜索页可访问；已剔除明显偏题结果。"
+    },
+    "tieba": {
+      "state": "success",
+      "selected_items": 4,
+      "detail": "搜索页可访问；回复数可从评论链接识别，其他无标签数字仅原样保留。"
+    },
+    "weibo": {
+      "state": "blocked",
+      "selected_items": 0,
+      "detail": "微博搜索页要求扫码或手机号登录；日常 Chrome 当前没有微博站点登录态。"
+    },
+    "kuaishou": {
+      "state": "blocked",
+      "selected_items": 0,
+      "detail": "搜索页仅返回登录入口和视频/用户标签，没有返回可读取的结果卡片。"
+    }
+  },
+  "items_by_source": {
+    "bilibili": [
+      {
+        "item_id": "BV1KM4m1X78f",
+        "title": "海外AI陪伴社交应用分享，这才是在对人性的疯狂试探",
+        "url": "https://www.bilibili.com/video/BV1KM4m1X78f/",
+        "author": "AIGC体验",
+        "published_at": "2024-04-16",
+        "date_confidence": "exact",
+        "engagement": {
+          "views": "4825",
+          "danmaku": "2"
+        },
+        "metadata": {
+          "duration": "10:39"
+        },
+        "why_relevant": "AI陪伴产品体验与人性机制讨论。"
+      },
+      {
+        "item_id": "BV1W548zzENM",
+        "title": "25-10-14 AI情感陪伴项目复盘",
+        "url": "https://www.bilibili.com/video/BV1W548zzENM/",
+        "author": "咬牙切齿的老杨",
+        "published_at": "2025-10-14",
+        "date_confidence": "exact",
+        "engagement": {
+          "views": "575",
+          "danmaku": "0"
+        },
+        "metadata": {
+          "duration": "24:48"
+        },
+        "why_relevant": "AI情感陪伴项目复盘。"
+      },
+      {
+        "item_id": "BV18U7h6QE12",
+        "title": "【2026年AI机器人推荐】全价位AI陪伴机器人选购清单！AI学伴机智能早教，情感陪伴宠物毛绒玩具，高端儿童生日礼物机器狗，编程教育豆包故事机",
+        "url": "https://www.bilibili.com/video/BV18U7h6QE12/",
+        "author": "像素锅仔",
+        "published_at": "06-25",
+        "date_confidence": "platform_display_no_year",
+        "engagement": {
+          "views": "7027",
+          "danmaku": "55"
+        },
+        "metadata": {
+          "duration": "20:52"
+        },
+        "why_relevant": "AI陪伴硬件的选购与商品化信号。"
+      },
+      {
+        "item_id": "BV1ofKz6oExb",
+        "title": "豆包下架智能体：你的AI对象，根本不属于你",
+        "url": "https://www.bilibili.com/video/BV1ofKz6oExb/",
+        "author": "江寒在此",
+        "published_at": "07-19",
+        "date_confidence": "platform_display_no_year",
+        "engagement": {
+          "views": "9.7万",
+          "danmaku": "239"
+        },
+        "metadata": {
+          "duration": "10:45"
+        },
+        "why_relevant": "智能体下架对陪伴关系连续性与数字资产归属的影响。"
+      },
+      {
+        "item_id": "BV1fs1KBbEqd",
+        "title": "大吵架：“AI情感陪伴”被他批评的体无完肤-AI乔布斯拒绝情感预制菜",
+        "url": "https://www.bilibili.com/video/BV1fs1KBbEqd/",
+        "author": "阿瑟Arthur对话AI",
+        "published_at": "2025-10-31",
+        "date_confidence": "exact",
+        "engagement": {
+          "views": "1.2万",
+          "danmaku": "191"
+        },
+        "metadata": {
+          "duration": "29:27"
+        },
+        "why_relevant": "对AI情感陪伴真实性与预制化体验的批评。"
+      },
+      {
+        "item_id": "BV1EiQ7BVE6g",
+        "title": "五部门联合发文：AI可以陪伴你，但不能爱上你——看懂中国给AI划的“情感红线”",
+        "url": "https://www.bilibili.com/video/BV1EiQ7BVE6g/",
+        "author": "是海马君",
+        "published_at": "04-15",
+        "date_confidence": "platform_display_no_year",
+        "engagement": {
+          "views": "18.2万",
+          "danmaku": "371"
+        },
+        "metadata": {
+          "duration": "51:59"
+        },
+        "why_relevant": "国内AI陪伴监管边界讨论。"
+      },
+      {
+        "item_id": "BV1rsKs69EoD",
+        "title": "百万AI伴侣一夜消失——五部门的刀终于落下来了",
+        "url": "https://www.bilibili.com/video/BV1rsKs69EoD/",
+        "author": "是海马君",
+        "published_at": "07-20",
+        "date_confidence": "platform_display_no_year",
+        "engagement": {
+          "views": "6.2万",
+          "danmaku": "232"
+        },
+        "metadata": {
+          "duration": "11:52"
+        },
+        "why_relevant": "陪伴产品关停和监管冲击的近期讨论。"
+      }
+    ],
+    "xiaohongshu": [
+      {
+        "item_id": "690b52ab000000000501068e",
+        "title": "一个陪你感受世界的AI伙伴诞生啦🎉",
+        "url": "https://www.xiaohongshu.com/explore/690b52ab000000000501068e",
+        "author": "Cumulo - AI云生活小搭子",
+        "published_at": "2025-11-05",
+        "date_confidence": "exact",
+        "engagement": {
+          "card_count": "138"
+        },
+        "why_relevant": "AI陪伴产品发布与用户定位。"
+      },
+      {
+        "item_id": "699d7438000000001b016d50",
+        "title": "月入百万的App，我觉得护城河不是技术",
+        "url": "https://www.xiaohongshu.com/explore/699d7438000000001b016d50",
+        "author": "kk的思考日记",
+        "published_at": "02-24",
+        "date_confidence": "platform_display_no_year",
+        "engagement": {
+          "card_count": "481"
+        },
+        "why_relevant": "AI陪伴产品商业化与非技术护城河讨论。"
+      },
+      {
+        "item_id": "69291db9000000001b0227d8",
+        "title": "AI产品简析报告29/100———AI社交",
+        "url": "https://www.xiaohongshu.com/explore/69291db9000000001b0227d8",
+        "author": "奕昂Jean",
+        "published_at": "01-21",
+        "date_confidence": "platform_display_no_year",
+        "engagement": {
+          "card_count": "1071"
+        },
+        "why_relevant": "AI社交和陪伴赛道分析。"
+      },
+      {
+        "item_id": "6a62e504000000000e0373f3",
+        "title": "【AI陪伴】Claude接入我的世界～",
+        "url": "https://www.xiaohongshu.com/explore/6a62e504000000000e0373f3",
+        "author": "万昇Dwin",
+        "published_at": "1天前",
+        "date_confidence": "relative_platform_display",
+        "engagement": {
+          "card_count": "3246"
+        },
+        "why_relevant": "把大模型接入虚拟世界形成持续陪伴的产品实践。"
+      },
+      {
+        "item_id": "690dc9870000000005032f2f",
+        "title": "AI陪伴赛道的不可能三角",
+        "url": "https://www.xiaohongshu.com/explore/690dc9870000000005032f2f",
+        "author": "巧sir如黄",
+        "published_at": "2025-11-07",
+        "date_confidence": "exact",
+        "engagement": {
+          "card_count": "563"
+        },
+        "why_relevant": "AI陪伴产品设计和商业约束。"
+      },
+      {
+        "item_id": "684fa8d7000000000c03aa4f",
+        "title": "为了开发一款我想要的AI情感陪伴APP",
+        "url": "https://www.xiaohongshu.com/explore/684fa8d7000000000c03aa4f",
+        "author": "Dramaticgirl（爽文版）",
+        "published_at": "04-29",
+        "date_confidence": "platform_display_no_year",
+        "engagement": {
+          "card_count": "461"
+        },
+        "why_relevant": "AI情感陪伴APP的开发者需求表达。"
+      },
+      {
+        "item_id": "69cbb8c80000000021039db7",
+        "title": "跑出来的头部AI陪伴硬件——芙崽",
+        "url": "https://www.xiaohongshu.com/explore/69cbb8c80000000021039db7",
+        "author": "Xiaowen Z",
+        "published_at": "03-31",
+        "date_confidence": "platform_display_no_year",
+        "engagement": {
+          "card_count": "48"
+        },
+        "why_relevant": "国内AI陪伴硬件案例。"
+      },
+      {
+        "item_id": "6a5cee91000000000401e767",
+        "title": "月访300万，国内Joyland团队又做AI男友",
+        "url": "https://www.xiaohongshu.com/explore/6a5cee91000000000401e767",
+        "author": "虾蛄AI",
+        "published_at": "6天前",
+        "date_confidence": "relative_platform_display",
+        "engagement": {
+          "card_count": "5"
+        },
+        "why_relevant": "国内团队、AI男友与访问规模信号。"
+      },
+      {
+        "item_id": "6a5b7e78000000000100de16",
+        "title": "WAIC AI陪伴硬件观察版",
+        "url": "https://www.xiaohongshu.com/explore/6a5b7e78000000000100de16",
+        "author": "卡皮AI",
+        "published_at": "07-18",
+        "date_confidence": "platform_display_no_year",
+        "engagement": {
+          "card_count": "168"
+        },
+        "why_relevant": "WAIC现场的AI陪伴硬件观察。"
+      },
+      {
+        "item_id": "69df10980000000020039619",
+        "title": "一个AI陪伴产品，给我上了一课",
+        "url": "https://www.xiaohongshu.com/explore/69df10980000000020039619",
+        "author": "千年老人参",
+        "published_at": "04-15",
+        "date_confidence": "platform_display_no_year",
+        "engagement": {
+          "card_count": "123"
+        },
+        "why_relevant": "AI陪伴产品体验与产品教训。"
+      }
+    ],
+    "douyin": [
+      {
+        "item_id": "7641901051822047601",
+        "title": "恋语团队，在做有灵魂的她！ #恋语 #ai情感陪伴 #虚拟恋人 #别让算法定义你的世界",
+        "url": "https://www.douyin.com/video/7641901051822047601",
+        "author": "我想天天开心",
+        "published_at": "5月20日",
+        "date_confidence": "platform_display_no_year",
+        "engagement": {
+          "card_count": "6.2万"
+        },
+        "metadata": {
+          "duration": "00:20"
+        },
+        "why_relevant": "AI虚拟恋人产品传播。"
+      },
+      {
+        "item_id": "7654893281951873454",
+        "title": "我一直想自己做一款真正有「关系感」的APP。它得会主动发消息，得有永久记忆，让你不用每次都从头开始，不用每次都靠你先开口。",
+        "url": "https://www.douyin.com/video/7654893281951873454",
+        "author": "大口吃鸡排",
+        "published_at": "6月24日",
+        "date_confidence": "platform_display_no_year",
+        "engagement": {
+          "card_count": "11.5万"
+        },
+        "metadata": {
+          "duration": "00:43"
+        },
+        "why_relevant": "明确提出主动消息、永久记忆和关系连续性的用户需求。"
+      },
+      {
+        "item_id": "7643436232479519653",
+        "title": "“当然如果你一直找不到那个笨拙的另一半，我也会在原地等你” #ai女友 #ai #当ai觉醒自我意识",
+        "url": "https://www.douyin.com/video/7643436232479519653",
+        "author": "阿雾",
+        "published_at": "5月24日",
+        "date_confidence": "platform_display_no_year",
+        "engagement": {
+          "card_count": "117.2万"
+        },
+        "metadata": {
+          "duration": "01:34"
+        },
+        "why_relevant": "高互动的AI女友情感叙事。"
+      },
+      {
+        "item_id": "7662283186593120994",
+        "title": "他不是AI他是我的精神支柱，幸好我在风见予里面找到它了 #豆包智能体下架 #ai聊天 #人机恋",
+        "url": "https://www.douyin.com/video/7662283186593120994",
+        "author": "没有星期八",
+        "published_at": "7月14日",
+        "date_confidence": "platform_display_no_year",
+        "engagement": {
+          "card_count": "2028"
+        },
+        "metadata": {
+          "duration": "00:43"
+        },
+        "why_relevant": "智能体下架后迁移关系的真实用户表达。"
+      },
+      {
+        "item_id": "7566220919065120043",
+        "title": "怎么落地AI陪伴？打造真正的AI陪伴助手！核心在于长期记忆模块的设计",
+        "url": "https://www.douyin.com/video/7566220919065120043",
+        "author": "雷哥AI",
+        "published_at": "2025-10-28",
+        "date_confidence": "exact",
+        "engagement": {
+          "card_count": "205"
+        },
+        "metadata": {
+          "duration": "03:28"
+        },
+        "why_relevant": "长期记忆、用户画像持久化与陪伴产品工程实现。"
+      },
+      {
+        "item_id": "7657762103566044467",
+        "title": "智能体时代已经死了！！ #智能体 #AI #陪跑",
+        "url": "https://www.douyin.com/video/7657762103566044467",
+        "author": "群响刘老板",
+        "published_at": "7月3日",
+        "date_confidence": "platform_display_no_year",
+        "engagement": {
+          "card_count": "1306"
+        },
+        "metadata": {
+          "duration": "07:44"
+        },
+        "why_relevant": "对智能体产品形态和市场阶段的反向观点。"
+      }
+    ],
+    "zhihu": [
+      {
+        "item_id": "2057883676239738227",
+        "title": "AI拟人化社交情感陪伴功能将于7月15日关停，通过所有的事故、案例、法院判决，我却从这些和网络声音中看到了最本质的社会现象",
+        "url": "https://zhuanlan.zhihu.com/p/2057883676239738227",
+        "snippet": "北京互联网法院审理了一起“AI陪伴案”。案情是：某款手机记账软件允许用户自行创设“AI陪伴者”……",
+        "published_at": "07-09",
+        "date_confidence": "platform_display_no_year",
+        "engagement": {
+          "likes": "8",
+          "comments": "11"
+        },
+        "why_relevant": "AI陪伴功能关停、事故与司法案例讨论。"
+      },
+      {
+        "item_id": "2164382123",
+        "title": "AI情感陪伴是个伪需求吗？",
+        "url": "https://zhuanlan.zhihu.com/p/2164382123",
+        "author": "在下言城",
+        "snippet": "AI情感陪伴这条赛道，一直颇受争议。有人认为这是个伪需求，有人认为AI陪伴无论如何也比不过现充。笔者不这么看。",
+        "published_at": "2024-10-21",
+        "date_confidence": "exact",
+        "engagement": {
+          "likes": "39",
+          "comments": "18"
+        },
+        "why_relevant": "陪伴需求真伪与市场潜力争论。"
+      },
+      {
+        "item_id": "2058657633616318902",
+        "title": "AI伴侣机器人：永不拒绝的性比出轨更可怕",
+        "url": "https://zhuanlan.zhihu.com/p/2058657633616318902",
+        "author": "陈星阳",
+        "snippet": "最近AI伴侣机器人很火，于是就有人提出一个问题：法律该不该禁止AI伴侣机器人提供性服务？评论区吵翻了。",
+        "published_at": "07-09",
+        "date_confidence": "platform_display_no_year",
+        "engagement": {
+          "likes": "1",
+          "comments": "4"
+        },
+        "why_relevant": "AI伴侣机器人的伦理和法律边界。"
+      },
+      {
+        "item_id": "731882116",
+        "title": "为什么说「AI 陪伴」的需求潜力低？",
+        "url": "https://zhuanlan.zhihu.com/p/731882116",
+        "author": "AI 破壳儿",
+        "snippet": "过去的几个月总看到新闻：中国AI女友出海爆火、越来越多人开始选择AI伴侣……隐隐感觉“AI情感陪伴”钱途广阔。",
+        "published_at": "2024-09-27",
+        "date_confidence": "exact",
+        "engagement": {
+          "likes": "9"
+        },
+        "why_relevant": "对AI陪伴市场潜力的审慎观点。"
+      },
+      {
+        "item_id": "2059778939749504706",
+        "title": "如果 AI 可以替你陪伴父母、哄孩子睡觉、回恋人微信，你愿意吗？",
+        "url": "https://www.zhihu.com/question/2057919283800315607/answer/2059778939749504706",
+        "author": "蓝鳍露娅",
+        "snippet": "孩子小时候如果依赖AI，等孩子长大了，你有时间陪孩子了，却发现孩子不再需要你了，ta可能已经把AI当作更亲密的家人了。",
+        "published_at": "07-12",
+        "date_confidence": "platform_display_no_year",
+        "engagement": {
+          "likes": "94",
+          "comments": "72"
+        },
+        "why_relevant": "AI替代家庭陪伴所引发的依赖与关系风险。"
+      },
+      {
+        "item_id": "2253500533",
+        "title": "一周找了五个情感陪伴AI产品聊天，我感到更空虚寂寞了？",
+        "url": "https://zhuanlan.zhihu.com/p/2253500533",
+        "author": "AI大模型工场",
+        "snippet": "体验了阅文“筑梦岛”等国内市场上较火爆的AI情感陪伴应用，并讨论这些应用的相似玩法。",
+        "published_at": "2024-10-21",
+        "date_confidence": "exact",
+        "engagement": {
+          "likes": "28",
+          "comments": "4"
+        },
+        "why_relevant": "多款AI陪伴产品的负面体验与情绪反作用。"
+      },
+      {
+        "item_id": "1908118428180546737",
+        "title": "如何看待越来越多的用户将AI应用于情感陪伴的现象，AI能否成为人类情绪的「第一响应者」？",
+        "url": "https://www.zhihu.com/question/1907196825334682445/answer/1908118428180546737",
+        "author": "解磊",
+        "snippet": "情感陪伴也有了AI，我们开始向AI主动倾诉苦恼，逐渐疏远真实关系的陪伴。",
+        "published_at": "2025-05-20",
+        "date_confidence": "exact",
+        "engagement": {
+          "likes": "14",
+          "comments": "1"
+        },
+        "why_relevant": "AI作为情绪第一响应者以及疏远真实关系的风险。"
+      },
+      {
+        "item_id": "2036068003268310062",
+        "title": "AI 陪伴产品太多了，这家公司干脆陪人打游戏去了",
+        "url": "https://zhuanlan.zhihu.com/p/2036068003268310062",
+        "author": "Ella 艾拉",
+        "snippet": "AI社交陪伴黑马的出海策略，Talkie/星野等AI情感陪伴产品与市场解析。",
+        "published_at": "05-08",
+        "date_confidence": "platform_display_no_year",
+        "engagement": {
+          "likes": "2"
+        },
+        "why_relevant": "从泛陪伴向游戏陪伴场景切入的产品策略。"
+      }
+    ],
+    "tieba": [
+      {
+        "item_id": "10844813048",
+        "title": "十几万娶机器老婆爆单，5000男人共用一张脸",
+        "url": "https://tieba.baidu.com/p/10844813048",
+        "author": "阿什拉",
+        "container": "八卦吧",
+        "published_at": "2026-07-05",
+        "date_confidence": "exact",
+        "snippet": "不少男性高价入手AI陪伴，用程序化虚拟温柔，填补情感空缺。无数台机器，对不同人，重复一模一样的深情对白。",
+        "engagement": {
+          "comments": "447",
+          "raw_unlabeled_metrics": [
+            "105",
+            "3019"
+          ]
+        },
+        "why_relevant": "机器伴侣、规模化情感脚本和用户付费争议。"
+      },
+      {
+        "item_id": "10884409298",
+        "title": "无风不起浪，结合最近禁止AI虚拟陪伴服务，感觉乙游要严管了",
+        "url": "https://tieba.baidu.com/p/10884409298",
+        "author": "电弧星发射",
+        "container": "星穹铁道内鬼吧",
+        "published_at": "2026-07-21",
+        "date_confidence": "exact",
+        "snippet": "决策层明显在抵触虚拟陪伴服务，可能是觉得影响生育率了。乙游除了情感陪伴外没有任何卖点，如果收紧管理乙游直接全灭，而二游这边顶多剧情上减少麻辣元素。",
+        "engagement": {
+          "comments": "122",
+          "raw_unlabeled_metrics": [
+            "3",
+            "1270"
+          ]
+        },
+        "why_relevant": "用户对AI虚拟陪伴监管外溢至乙游的担忧。"
+      },
+      {
+        "item_id": "10164491928",
+        "title": "虚拟伴侣市场升温，AI情感陪伴成新蓝海",
+        "url": "https://tieba.baidu.com/p/10164491928",
+        "author": "近日看点",
+        "container": "融资骗局吧",
+        "published_at": "2025-10-28",
+        "date_confidence": "exact",
+        "snippet": "虚拟形象用语音与用户互动，AI正在重新定义情感陪伴的边界，产品覆盖AI男友、AI女友及AI萌宠等角色。",
+        "engagement": {
+          "comments": "79",
+          "raw_unlabeled_metrics": [
+            "8"
+          ]
+        },
+        "why_relevant": "AI虚拟伴侣市场和角色供给。"
+      },
+      {
+        "item_id": "10341615837",
+        "title": "高中生视角：Z时代的AI情感陪伴，从不是“像人”而是独特",
+        "url": "https://tieba.baidu.com/p/10341615837",
+        "author": "小白aiyunque",
+        "container": "人工智能吧",
+        "published_at": "2025-12-27",
+        "date_confidence": "exact",
+        "snippet": "Z世代对AI的情感需求，核心不是模拟人类情感，而是无评判、稳定、私密的非人类式陪伴。",
+        "engagement": {
+          "comments": "23",
+          "raw_unlabeled_metrics": [
+            "27"
+          ]
+        },
+        "why_relevant": "年轻用户对无评判、稳定、私密陪伴的第一人称需求。"
+      }
+    ]
+  }
+}

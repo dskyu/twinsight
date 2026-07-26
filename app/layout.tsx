@@ -31,9 +31,9 @@ export async function generateMetadata(): Promise<Metadata> {
     // Keep the production origin when a malformed forwarding header is received.
   }
 
-  const title = "Twinsight — Two worlds of insight";
+  const title = "Twinsight — AI 陪伴双市场多渠道研究";
   const description =
-    "Search China and global conversations, then use a Playwright Browser Scout to recover signals hidden behind dynamic or interactive pages.";
+    "汇总国内与英文世界 22 个尝试渠道的 170 条公开证据，按市场、渠道、洞察与原文逐层研究 AI 陪伴产品体验。";
   const image = `${origin}/og.png`;
 
   return {
@@ -42,7 +42,14 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       title,
       description,
-      images: [{ url: image, width: 1536, height: 1024, alt: "Twinsight agent graph" }],
+      images: [
+        {
+          url: image,
+          width: 1200,
+          height: 630,
+          alt: "Twinsight AI 陪伴双市场多渠道研究",
+        },
+      ],
       type: "website",
     },
     twitter: {
