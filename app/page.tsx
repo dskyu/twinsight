@@ -17,6 +17,12 @@ import {
   NodeHeader,
   NodeTitle,
 } from "@/components/ai-elements/node";
+import { ChannelChip } from "@/components/twinsight/channel-chip";
+import { ChannelScanGrid } from "@/components/twinsight/channel-scan-grid";
+import { PairDeck } from "@/components/twinsight/pair-deck";
+import { SignalCard } from "@/components/twinsight/signal-card";
+import { CHANNELS, PLAYWRIGHT_CHANNELS, channelsBy } from "@/lib/twinsight/channels";
+import { DATASETS, isCuratedQuery, resolveDataset } from "@/lib/twinsight/datasets";
 import {
   ArrowUpRight,
   Bot,
@@ -39,6 +45,7 @@ import {
   ShieldCheck,
   Sparkles,
   Timer,
+  TriangleAlert,
   Workflow,
   Zap,
 } from "lucide-react";
@@ -59,125 +66,7 @@ type ScoutNodeData = {
 
 type ScoutFlowNode = Node<ScoutNodeData, "scout">;
 
-const PHASES = [
-  {
-    label: "拆解双语关键词",
-    description: "扩展中文、英文、产品别名与行业术语",
-    chips: ["AI Agent", "智能体", "Agentic AI"],
-  },
-  {
-    label: "扫描国内平台",
-    description: "微博、B站、知乎、公众号与产业媒体",
-    chips: ["微博", "B站", "知乎", "36氪"],
-  },
-  {
-    label: "扫描全球平台",
-    description: "Reddit、YouTube、Hacker News 与 X",
-    chips: ["Reddit", "YouTube", "Hacker News", "X"],
-  },
-  {
-    label: "Playwright 交互式补采",
-    description: "接管搜索不可见、依赖 JavaScript 或需要页面交互的公开渠道",
-    chips: ["小红书", "微信公众号", "X Latest"],
-  },
-  {
-    label: "跨市场事件配对",
-    description: "识别同一事件，聚合转载并消除重复信号",
-    chips: ["12 paired", "7 unique"],
-  },
-  {
-    label: "生成 Twinsight",
-    description: "提取共识、分歧、叙事差异与弱信号",
-    chips: ["4 insights", "38 sources"],
-  },
-];
-
-const DOMESTIC_SIGNALS = [
-  {
-    platform: "微博",
-    time: "12 min",
-    title: "“智能体下线”引发 Bot 与 Agent 的概念争论",
-    tone: "讨论升温",
-    color: "cyan",
-  },
-  {
-    platform: "B站",
-    time: "26 min",
-    title: "WorkBuddy 与任务型 Agent 的实操内容增长",
-    tone: "实用导向",
-    color: "cyan",
-  },
-  {
-    platform: "小红书",
-    time: "41 min",
-    title: "个人工作流 Agent 的真实使用体验持续出现",
-    tone: "Browser Scout",
-    color: "cyan",
-    collector: "PLAYWRIGHT",
-  },
-];
-
-const GLOBAL_SIGNALS = [
-  {
-    platform: "Reddit",
-    time: "8 min",
-    title: "长任务可靠性与权限边界成为高频争议",
-    tone: "谨慎乐观",
-    color: "violet",
-  },
-  {
-    platform: "Hacker News",
-    time: "33 min",
-    title: "开发者更关注可观测性、成本和开放协议",
-    tone: "工程导向",
-    color: "violet",
-  },
-  {
-    platform: "X Latest",
-    time: "48 min",
-    title: "Computer Use 与多 Agent 实时演示快速扩散",
-    tone: "Browser Scout",
-    color: "violet",
-    collector: "PLAYWRIGHT",
-  },
-];
-
-const BROWSER_CHANNELS = [
-  { channel: "小红书", action: "DOM 互动", result: "6 signals" },
-  { channel: "微信公众号", action: "JS 渲染", result: "4 signals" },
-  { channel: "X Latest", action: "滚动采样", result: "5 signals" },
-];
-
-const INSIGHTS = [
-  {
-    index: "01",
-    label: "GLOBAL CONSENSUS",
-    title: "从“会聊天”转向“能交付”",
-    body: "国内外都在重新定义 Agent：真正的门槛是长任务、工具执行与可验收结果。",
-    accent: "lime",
-  },
-  {
-    index: "02",
-    label: "CHINA SIGNAL",
-    title: "办公入口与合规并行",
-    body: "中国讨论更集中于超级入口、企业部署，以及陪伴型 Bot 与任务型 Agent 的分流。",
-    accent: "cyan",
-  },
-  {
-    index: "03",
-    label: "GLOBAL SIGNAL",
-    title: "可靠性先于自主性",
-    body: "海外开发者社区更频繁讨论权限、沙箱、审计和 Agent 失控后的责任边界。",
-    accent: "violet",
-  },
-  {
-    index: "04",
-    label: "NARRATIVE GAP",
-    title: "效率叙事 vs. 安全叙事",
-    body: "国内媒体更强调产业落地，海外社区更强调风险；两侧最终都指向可控执行。",
-    accent: "amber",
-  },
-];
+const PHASE_COUNT = 6;
 
 function statusFor(phase: number, target: number) {
   if (phase > target) return "complete" as const;
@@ -191,9 +80,9 @@ function ScoutNode({ data }: NodeProps<ScoutFlowNode>) {
 
   return (
     <AgentNode
-      className={`tw-node tw-node--${data.accent} ${
-        isActive ? "is-active" : ""
-      } ${isComplete ? "is-complete" : ""}`}
+      className={`tw-node tw-node--${data.accent} ${isActive ? "is-active" : ""} ${
+        isComplete ? "is-complete" : ""
+      }`}
       handles={{ source: data.accent !== "merge", target: data.accent !== "query" }}
     >
       <NodeHeader className="tw-node__header">
@@ -228,39 +117,6 @@ function ScoutNode({ data }: NodeProps<ScoutFlowNode>) {
 const nodeTypes = { scout: ScoutNode };
 const edgeTypes = { signal: AgentEdge.Animated };
 
-function SignalCard({
-  signal,
-  side,
-  visible,
-}: {
-  signal: (typeof DOMESTIC_SIGNALS)[number];
-  side: "cn" | "global";
-  visible: boolean;
-}) {
-  return (
-    <article
-      className={`signal-card signal-card--${side} ${
-        visible ? "is-visible" : ""
-      }`}
-    >
-      <div className="signal-card__top">
-        <span className="signal-card__platform">{signal.platform}</span>
-        <span className="signal-card__meta">
-          {"collector" in signal && signal.collector ? (
-            <i>{signal.collector}</i>
-          ) : null}
-          {signal.time}
-        </span>
-      </div>
-      <h3>{signal.title}</h3>
-      <div className="signal-card__footer">
-        <span>{signal.tone}</span>
-        <ArrowUpRight size={15} />
-      </div>
-    </article>
-  );
-}
-
 export default function Home() {
   const [query, setQuery] = useState("AI Agent");
   const [activeQuery, setActiveQuery] = useState("AI Agent");
@@ -270,6 +126,51 @@ export default function Home() {
   const [selectedInsight, setSelectedInsight] = useState(0);
   const hasAutoStarted = useRef(false);
 
+  const dataset = useMemo(() => resolveDataset(activeQuery), [activeQuery]);
+  const curated = useMemo(() => isCuratedQuery(activeQuery), [activeQuery]);
+
+  const cnChannels = useMemo(() => channelsBy("cn"), []);
+  const globalChannels = useMemo(() => channelsBy("global"), []);
+
+  const phases = useMemo(
+    () => [
+      {
+        label: "拆解双语关键词",
+        description: "扩展中文、英文、产品别名与行业术语",
+        chips: [dataset.query, dataset.queryEn, "近 30 天"],
+      },
+      {
+        label: "扫描国内平台",
+        description: `${cnChannels.length} 个中文渠道并行检索`,
+        chips: cnChannels.map((channel) => channel.name),
+      },
+      {
+        label: "扫描全球平台",
+        description: `${globalChannels.length} 个英文渠道并行检索`,
+        chips: globalChannels.map((channel) => channel.name),
+      },
+      {
+        label: "Playwright 交互式补采",
+        description: "接管依赖 JavaScript 或需要页面交互的公开渠道",
+        chips: PLAYWRIGHT_CHANNELS.map((channel) => channel.name),
+      },
+      {
+        label: "跨市场事件配对",
+        description: "识别同一事件，聚合转载并消除重复信号",
+        chips: [
+          `${dataset.pairs.length} paired`,
+          `${dataset.cnSignals.length + dataset.globalSignals.length} signals`,
+        ],
+      },
+      {
+        label: "生成 Twinsight",
+        description: "提取共识、分歧、叙事差异与弱信号",
+        chips: [`${dataset.insights.length} insights`, `${CHANNELS.length} sources`],
+      },
+    ],
+    [cnChannels, dataset, globalChannels],
+  );
+
   useEffect(() => {
     if (runState !== "running") return;
 
@@ -278,14 +179,7 @@ export default function Home() {
     }, 1000);
 
     const progression = window.setInterval(() => {
-      setPhase((current) => {
-        if (current >= PHASES.length - 1) {
-          window.clearInterval(progression);
-          window.setTimeout(() => setRunState("complete"), 500);
-          return current;
-        }
-        return current + 1;
-      });
+      setPhase((current) => Math.min(current + 1, PHASE_COUNT - 1));
     }, 1150);
 
     return () => {
@@ -294,21 +188,38 @@ export default function Home() {
     };
   }, [runState, activeQuery]);
 
+  // Settle into the complete state once the last phase has been on screen for
+  // a beat. Kept separate so the timeout is cleared when a new run starts.
+  useEffect(() => {
+    if (runState !== "running" || phase < PHASE_COUNT - 1) return;
+
+    const settle = window.setTimeout(() => setRunState("complete"), 600);
+
+    return () => window.clearTimeout(settle);
+  }, [phase, runState]);
+
   useEffect(() => {
     if (hasAutoStarted.current) return;
     hasAutoStarted.current = true;
     setElapsed(0);
   }, []);
 
-  const startRun = useCallback(() => {
-    const nextQuery = query.trim() || "AI Agent";
-    setActiveQuery(nextQuery);
-    setQuery(nextQuery);
+  const runQuery = useCallback((nextQuery: string) => {
+    const trimmed = nextQuery.trim() || "AI Agent";
+    setActiveQuery(trimmed);
+    setQuery(trimmed);
     setPhase(0);
     setElapsed(0);
     setSelectedInsight(0);
     setRunState("running");
-  }, [query]);
+  }, []);
+
+  const startRun = useCallback(() => runQuery(query), [query, runQuery]);
+
+  const totalYield = useMemo(
+    () => Object.values(dataset.yields).reduce((sum, count) => sum + count, 0),
+    [dataset],
+  );
 
   const nodes = useMemo<ScoutFlowNode[]>(() => {
     const queryProgress = Math.min(100, (phase + 1) * 34);
@@ -340,10 +251,10 @@ export default function Home() {
           accent: "cyan",
           eyebrow: "CHINA SCOUT",
           label: "国内信号",
-          description: "中文语义与本地平台",
+          description: `${cnChannels.length} 渠道 · 中文语义`,
           status: statusFor(phase, 1),
           progress: cnProgress,
-          metrics: phase >= 2 ? "19 SIGNALS" : undefined,
+          metrics: phase >= 2 ? `${dataset.cnSignals.length} SIGNALS` : undefined,
         },
       },
       {
@@ -354,10 +265,10 @@ export default function Home() {
           accent: "violet",
           eyebrow: "GLOBAL SCOUT",
           label: "Global signals",
-          description: "English discourse & communities",
+          description: `${globalChannels.length} channels · English`,
           status: statusFor(phase, 2),
           progress: globalProgress,
-          metrics: phase >= 3 ? "19 SIGNALS" : undefined,
+          metrics: phase >= 3 ? `${dataset.globalSignals.length} SIGNALS` : undefined,
         },
       },
       {
@@ -371,7 +282,7 @@ export default function Home() {
           description: "动态页面 · 页面交互 · 授权会话",
           status: statusFor(phase, 3),
           progress: browserProgress,
-          metrics: phase >= 4 ? "15 RESCUED" : undefined,
+          metrics: phase >= 4 ? `${PLAYWRIGHT_CHANNELS.length} CHANNELS` : undefined,
         },
       },
       {
@@ -385,11 +296,11 @@ export default function Home() {
           description: "配对事件 · 对照叙事",
           status: statusFor(phase, 4),
           progress: mergeProgress,
-          metrics: phase >= 5 ? "12 PAIRS" : undefined,
+          metrics: phase >= 5 ? `${dataset.pairs.length} PAIRS` : undefined,
         },
       },
     ];
-  }, [activeQuery, phase]);
+  }, [activeQuery, cnChannels, dataset, globalChannels, phase]);
 
   const edges = useMemo<Edge[]>(
     () => [
@@ -398,21 +309,21 @@ export default function Home() {
         source: "query",
         target: "china",
         type: "signal",
-        style: { stroke: "#30d8dd", strokeWidth: 1.6, opacity: phase >= 0 ? 1 : 0.25 },
+        style: { stroke: "#30d8dd", strokeWidth: 1.6, opacity: 1 },
       },
       {
         id: "query-global",
         source: "query",
         target: "global",
         type: "signal",
-        style: { stroke: "#8f7cff", strokeWidth: 1.6, opacity: phase >= 0 ? 1 : 0.25 },
+        style: { stroke: "#8f7cff", strokeWidth: 1.6, opacity: 1 },
       },
       {
         id: "query-browser",
         source: "query",
         target: "browser",
         type: "signal",
-        style: { stroke: "#f2ab3d", strokeWidth: 1.6, opacity: phase >= 0 ? 1 : 0.25 },
+        style: { stroke: "#f2ab3d", strokeWidth: 1.6, opacity: 1 },
       },
       {
         id: "cn-merge",
@@ -436,11 +347,16 @@ export default function Home() {
         style: { stroke: "#f2ab3d", strokeWidth: 1.6, opacity: phase >= 3 ? 1 : 0.2 },
       },
     ],
-    [phase]
+    [phase],
   );
 
   const completedPhases =
-    runState === "complete" ? PHASES.length : Math.min(PHASES.length, phase + 1);
+    runState === "complete" ? PHASE_COUNT : Math.min(PHASE_COUNT, phase + 1);
+  const pairedIds = useMemo(
+    () => new Set(dataset.pairs.map((pair) => pair.id)),
+    [dataset],
+  );
+  const activeInsight = dataset.insights[selectedInsight] ?? dataset.insights[0];
 
   return (
     <main className="tw-app">
@@ -477,7 +393,7 @@ export default function Home() {
           <span>Two worlds of insight.</span>
         </h1>
         <p className="hero__copy">
-          同时扫描国内与海外平台，配对同一事件、比较不同叙事，
+          同时扫描 {CHANNELS.length} 个国内与海外渠道，配对同一事件、比较不同叙事，
           <br className="desktop-only" />
           把过去 30 天的噪音压缩成真正值得关注的信号。
         </p>
@@ -520,23 +436,22 @@ export default function Home() {
 
         <div className="hero__suggestions">
           <span>TRY</span>
-          {["AI Agent", "具身智能", "AI Coding", "Spatial Computing"].map(
-            (suggestion) => (
-              <button
-                key={suggestion}
-                onClick={() => {
-                  setQuery(suggestion);
-                  setActiveQuery(suggestion);
-                  setPhase(0);
-                  setElapsed(0);
-                  setRunState("running");
-                }}
-                type="button"
-              >
-                {suggestion}
-              </button>
-            )
-          )}
+          {DATASETS.map((item) => (
+            <button
+              className={activeQuery === item.query ? "is-active" : ""}
+              key={item.id}
+              onClick={() => runQuery(item.query)}
+              type="button"
+            >
+              {item.query}
+            </button>
+          ))}
+        </div>
+
+        <div className="hero__channels" aria-label="覆盖渠道">
+          {CHANNELS.map((channel) => (
+            <ChannelChip id={channel.id} key={channel.id} size={30} />
+          ))}
         </div>
       </section>
 
@@ -573,6 +488,13 @@ export default function Home() {
             </button>
           </div>
         </div>
+
+        {!curated && (
+          <div className="fallback-note">
+            <TriangleAlert size={14} />
+            「{activeQuery}」没有预置样本，下面展示的是 {dataset.query} 的演示数据。
+          </div>
+        )}
 
         <div className="mission-layout">
           <div className="agent-canvas">
@@ -613,7 +535,9 @@ export default function Home() {
             <div className="trace-panel__header">
               <div>
                 <span>LIVE TRACE</span>
-                <strong>{completedPhases}/{PHASES.length} stages</strong>
+                <strong>
+                  {completedPhases}/{PHASE_COUNT} stages
+                </strong>
               </div>
               <Workflow size={17} />
             </div>
@@ -623,7 +547,7 @@ export default function Home() {
                   width: `${
                     runState === "complete"
                       ? 100
-                      : Math.max(8, (completedPhases / PHASES.length) * 100)
+                      : Math.max(8, (completedPhases / PHASE_COUNT) * 100)
                   }%`,
                 }}
               />
@@ -632,7 +556,7 @@ export default function Home() {
             <ChainOfThought className="trace-steps" defaultOpen>
               <ChainOfThoughtHeader>执行轨迹</ChainOfThoughtHeader>
               <ChainOfThoughtContent>
-                {PHASES.map((item, index) => (
+                {phases.map((item, index) => (
                   <ChainOfThoughtStep
                     description={item.description}
                     icon={
@@ -643,8 +567,8 @@ export default function Home() {
                           : index === 4
                             ? Link2
                             : index === 5
-                            ? Sparkles
-                            : FileSearch
+                              ? Sparkles
+                              : FileSearch
                     }
                     key={item.label}
                     label={item.label}
@@ -681,17 +605,22 @@ export default function Home() {
                 </span>
                 <i>{phase >= 3 ? "ACTIVE" : "STANDBY"}</i>
               </div>
-              {BROWSER_CHANNELS.map((item) => (
-                <div className="browser-handoff__row" key={item.channel}>
-                  <strong>{item.channel}</strong>
-                  <span>{item.action}</span>
-                  <small>{phase >= 4 ? item.result : "queued"}</small>
+              {PLAYWRIGHT_CHANNELS.map((channel) => (
+                <div className="browser-handoff__row" key={channel.id}>
+                  <ChannelChip id={channel.id} size={22} />
+                  <strong>{channel.name}</strong>
+                  <span>{channel.technique}</span>
+                  <small>
+                    {phase >= 4 ? `${dataset.yields[channel.id] ?? 0} signals` : "queued"}
+                  </small>
                 </div>
               ))}
             </div>
           </aside>
         </div>
       </section>
+
+      <ChannelScanGrid dataset={dataset} phase={phase} />
 
       <section className="signal-section">
         <div className="section-heading">
@@ -701,13 +630,13 @@ export default function Home() {
           </div>
           <div className="section-heading__stats">
             <span>
-              <strong>{phase >= 3 ? "53" : "—"}</strong> signals
+              <strong>{phase >= 3 ? totalYield : "—"}</strong> signals
             </span>
             <span>
-              <strong>{phase >= 4 ? "12" : "—"}</strong> paired
+              <strong>{phase >= 4 ? dataset.pairs.length : "—"}</strong> paired
             </span>
             <span>
-              <strong>10</strong> platforms
+              <strong>{CHANNELS.length}</strong> platforms
             </span>
           </div>
         </div>
@@ -720,12 +649,15 @@ export default function Home() {
               </span>
               <small>CHINA / UTC+8</small>
             </div>
-            {DOMESTIC_SIGNALS.map((signal, index) => (
+            {dataset.cnSignals.map((signal, index) => (
               <SignalCard
-                key={signal.title}
+                index={index}
+                key={signal.id}
+                paired={Boolean(signal.pairId && pairedIds.has(signal.pairId))}
+                query={dataset.query}
                 side="cn"
                 signal={signal}
-                visible={phase >= 1 + index * 0.5}
+                visible={phase >= 1}
               />
             ))}
           </div>
@@ -736,14 +668,17 @@ export default function Home() {
               <Bot size={23} />
             </div>
             <span className="signal-match__label">TWIN MATCH</span>
-            {[0, 1, 2].map((item) => (
+            {dataset.pairs.map((pair, index) => (
               <div
-                className={`match-line ${phase >= 3 ? "is-visible" : ""}`}
-                key={item}
-                style={{ top: `${132 + item * 144}px` }}
+                className={`match-line ${phase >= 4 ? "is-visible" : ""}`}
+                key={pair.id}
+                style={{
+                  top: `${150 + index * 170}px`,
+                  transitionDelay: `${index * 160}ms`,
+                }}
               >
                 <span />
-                <i>{item === 0 ? "同一事件" : item === 1 ? "共同主题" : "叙事差异"}</i>
+                <i>{pair.title}</i>
                 <span />
               </div>
             ))}
@@ -756,17 +691,22 @@ export default function Home() {
               </span>
               <small>GLOBAL / MULTI-TZ</small>
             </div>
-            {GLOBAL_SIGNALS.map((signal, index) => (
+            {dataset.globalSignals.map((signal, index) => (
               <SignalCard
-                key={signal.title}
+                index={index}
+                key={signal.id}
+                paired={Boolean(signal.pairId && pairedIds.has(signal.pairId))}
+                query={dataset.queryEn}
                 side="global"
                 signal={signal}
-                visible={phase >= 2 + index * 0.5}
+                visible={phase >= 2}
               />
             ))}
           </div>
         </div>
       </section>
+
+      <PairDeck dataset={dataset} visible={phase >= 4} />
 
       <section className={`insight-section ${phase >= 5 ? "is-ready" : ""}`}>
         <div className="section-heading section-heading--insight">
@@ -776,13 +716,13 @@ export default function Home() {
           </div>
           <span className="confidence">
             <ShieldCheck size={14} />
-            CONFIDENCE 87%
+            {dataset.summary}
           </span>
         </div>
 
         <div className="insight-layout">
           <div className="insight-tabs" role="tablist" aria-label="综合洞察">
-            {INSIGHTS.map((insight, index) => (
+            {dataset.insights.map((insight, index) => (
               <button
                 aria-selected={selectedInsight === index}
                 className={selectedInsight === index ? "is-selected" : ""}
@@ -801,30 +741,38 @@ export default function Home() {
             ))}
           </div>
 
-          <article className={`insight-focus accent-${INSIGHTS[selectedInsight].accent}`}>
+          <article className={`insight-focus accent-${activeInsight.accent}`}>
             <div className="insight-focus__top">
-              <span>{INSIGHTS[selectedInsight].label}</span>
+              <span>{activeInsight.label}</span>
               <Sparkles size={18} />
             </div>
             <div>
-              <span className="insight-focus__index">
-                {INSIGHTS[selectedInsight].index}
-              </span>
-              <h3>{INSIGHTS[selectedInsight].title}</h3>
-              <p>{INSIGHTS[selectedInsight].body}</p>
+              <span className="insight-focus__index">{activeInsight.index}</span>
+              <h3>{activeInsight.title}</h3>
+              <p>{activeInsight.body}</p>
             </div>
             <div className="insight-focus__sources">
               <span>Evidence</span>
               <div>
-                <a href="https://weibo.com" rel="noreferrer" target="_blank">
-                  weibo.com <ArrowUpRight size={12} />
-                </a>
-                <a href="https://www.reddit.com" rel="noreferrer" target="_blank">
-                  reddit.com <ArrowUpRight size={12} />
-                </a>
-                <a href="https://news.ycombinator.com" rel="noreferrer" target="_blank">
-                  hacker news <ArrowUpRight size={12} />
-                </a>
+                {activeInsight.evidence.map((id) => {
+                  const channel = CHANNELS.find((item) => item.id === id);
+                  if (!channel) return null;
+
+                  return (
+                    <a
+                      href={channel.searchUrl(
+                        channel.hemisphere === "cn" ? dataset.query : dataset.queryEn,
+                      )}
+                      key={id}
+                      rel="noreferrer"
+                      target="_blank"
+                    >
+                      <ChannelChip id={id} size={20} />
+                      {channel.name}
+                      <ArrowUpRight size={12} />
+                    </a>
+                  );
+                })}
               </div>
             </div>
           </article>
