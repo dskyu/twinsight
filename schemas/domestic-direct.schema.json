@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/dskyu/twinsight/schemas/domestic-direct.schema.json",
+  "title": "twinsight domestic browser direct-search evidence",
+  "type": "object",
+  "required": [
+    "query",
+    "collected_at",
+    "source_status",
+    "items_by_source"
+  ],
+  "properties": {
+    "query": {
+      "type": "string",
+      "minLength": 1
+    },
+    "collected_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "method": {
+      "type": "string"
+    },
+    "scope_note": {
+      "type": "string"
+    },
+    "source_status": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/sourceStatus"
+      }
+    },
+    "items_by_source": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/item"
+        }
+      }
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "sourceStatus": {
+      "type": "object",
+      "required": [
+        "state"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "success",
+            "partial",
+            "blocked",
+            "error",
+            "skipped"
+          ]
+        },
+        "selected_items": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "detail": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "item": {
+      "type": "object",
+      "required": [
+        "item_id",
+        "title",
+        "url"
+      ],
+      "properties": {
+        "item_id": {
+          "type": [
+            "string",
+            "integer"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "author": {
+          "type": "string"
+        },
+        "container": {
+          "type": "string"
+        },
+        "published_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "date_confidence": {
+          "type": "string"
+        },
+        "snippet": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        },
+        "raw_card_text": {
+          "type": "string"
+        },
+        "engagement": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "metadata": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "why_relevant": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}
